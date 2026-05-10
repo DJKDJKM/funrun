@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+<title>NEON DASH 3000 — Hub</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- =============== DASHBOARD =============== -->
+<div id="dashboard">
+  <div class="dashHeader">
+    <h1>NEON DASH 3000</h1>
+    <div class="dashCoins">💰 <span id="walletCoins">0</span></div>
+    <div class="dashButtons">
+      <button id="settingsButton"><span class="label">⚙</span></button>
+      <button id="statsButton"><span class="label">STATS</span></button>
+      <button id="dailyButton"><span class="label">DAILY</span></button>
+      <button id="skinButton"><span class="skinName">CYAN BOT</span></button>
+    </div>
+  </div>
+  <div id="questsPanel" class="questsPanel"></div>
+  <div id="tileGrid" class="tileGrid"></div>
+</div>
+
+<!-- =============== TUTORIAL (first visit) =============== -->
+<div id="tutorialModal" class="modal hidden">
+  <div class="modalContent" style="max-width:540px;text-align:center">
+    <h2 style="color:#7df9ff;margin:0 0 6px;letter-spacing:.16em">WELCOME, RUNNER</h2>
+    <div style="opacity:.75;font-size:13px;letter-spacing:.1em;margin-bottom:18px">Pick a tile to play. Start with ZEN MODE if it's your first run.</div>
+    <div class="tutorialGrid">
+      <div><b>SPACE</b> — Jump (×2). Hold to charge or hover.</div>
+      <div><b>↓ / SHIFT</b> — Slide / fast-fall (hold = ground pound)</div>
+      <div><b>F</b> — Air dash. F + ↓ = dive bomb.</div>
+      <div><b>P</b> — Pause · <b>M</b> — Mute · <b>ESC</b> — Back to dashboard</div>
+    </div>
+    <div style="margin:14px 0 18px;font-size:12px;letter-spacing:.14em;opacity:.7">
+      Land on drones to STOMP · Spin in air to break flying enemies · Grind yellow rails<br/>
+      Stack 3+ stunts in one airstretch for bonuses · Combo decays over time
+    </div>
+    <button id="tutorialClose" class="claimBtn">LET'S GO</button>
+  </div>
+</div>
+
+<!-- =============== SETTINGS MODAL =============== -->
+<div id="settingsModal" class="modal hidden">
+  <div class="modalContent" style="max-width:420px">
+    <div class="modalHeader">
+      <h2>SETTINGS</h2>
+      <button id="settingsModalClose" class="close">×</button>
+    </div>
+    <div class="settingsRow">
+      <span>SOUND</span>
+      <label class="switch">
+        <input type="checkbox" id="muteToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="settingsRow">
+      <span>RESET ALL PROGRESS</span>
+      <button id="resetBtn" class="resetBtn">RESET</button>
+    </div>
+    <div style="font-size:11px;opacity:.6;letter-spacing:.1em;margin-top:12px;text-align:center">
+      Resetting wipes coins, skins, achievements, and bests.<br/>This cannot be undone.
+    </div>
+  </div>
+</div>
+
+<!-- =============== STATS MODAL =============== -->
+<div id="statsModal" class="modal hidden">
+  <div class="modalContent">
+    <div class="modalHeader">
+      <h2>STATS &amp; ACHIEVEMENTS</h2>
+      <button id="statsModalClose" class="close">×</button>
+    </div>
+    <div id="statsGrid" class="statsGrid"></div>
+    <div class="achHeader">ACHIEVEMENTS</div>
+    <div id="achList"></div>
+  </div>
+</div>
+
+<!-- =============== SKIN MODAL =============== -->
+<div id="skinModal" class="modal hidden">
+  <div class="modalContent">
+    <div class="modalHeader">
+      <h2>SKINS</h2>
+      <button id="skinModalClose" class="close">×</button>
+    </div>
+    <div id="skinList" class="skinList"></div>
+  </div>
+</div>
+
+<!-- =============== DAILY REWARD MODAL =============== -->
+<div id="dailyModal" class="modal hidden">
+  <div class="modalContent dailyContent">
+    <button id="dailyModalClose" class="close">×</button>
+    <div class="dailyTitle">⭐ DAILY REWARD ⭐</div>
+    <div class="streakText">DAY 1 STREAK</div>
+    <div class="rewardAmt">+100 COINS</div>
+    <button class="claimBtn">CLAIM</button>
+  </div>
+</div>
+
+<!-- =============== GAME VIEW =============== -->
+<div id="gameview" class="hidden">
+  <div id="wrap"><canvas id="game"></canvas></div>
+  <div class="flash" id="flash"></div>
+  <button id="backToDash">‹ DASHBOARD</button>
+
+  <div class="hud">
+    <div class="left">
+      <div id="timeLeftBox" class="hidden">TIME <b id="timeLeft">60</b></div>
+      <div>DIST <b id="dist">0</b></div>
+      <div>COIN <b id="coin">0</b></div>
+      <div>x<b id="mult">1.0</b></div>
+    </div>
+    <div class="right">
+      <div>BIOME <b id="biomeName">NEON CITY</b></div>
+      <div>BEST <b id="best">0</b></div>
+      <div>SCORE <b id="score">0</b></div>
+    </div>
+  </div>
+  <div class="powerups" id="powerups"></div>
+  <div class="stuntlog" id="stuntlog"></div>
+  <div class="hovermeter" id="hovermeter"><div class="fill" id="hoverfill"></div></div>
+  <div class="chargemeter" id="chargemeter"><div class="fill" id="chargefill"></div></div>
+
+  <div class="combo" id="combo">COMBO x<span id="cx">2</span><div class="bar"><div class="fill" id="cf"></div></div></div>
+  <div class="biome-banner" id="biomeBanner">
+    <div class="label">ENTERING</div>
+    <div class="name" id="biomeBannerName">NEON CITY</div>
+  </div>
+  <div class="center hidden" id="title">
+    <h1 class="title">NEON DASH 3000</h1>
+  </div>
+  <div class="center hidden" id="dead">
+    <div class="gameover">CIRCUITS FRIED</div>
+    <h1 class="title" id="finalScore">0</h1>
+    <div class="sub" id="deadStats">— m · — coins · max combo —</div>
+    <div class="sub pulse">SPACE — RETRY · ESC — DASHBOARD</div>
+  </div>
+  <div class="corner">v3.0 · NEON DASH 3000 · HUB EDITION</div>
+</div>
+
+<!-- =============== SCRIPTS =============== -->
+<script src="js/storage.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/quests.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/game.js"></script>
+<script>
+  // Boot: wire up the dashboard and show it.
+  Game.dashboard.init();
+  Game.dashboard.show();
+</script>
+
+</body>
+</html>

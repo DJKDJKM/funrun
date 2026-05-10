@@ -1,0 +1,31 @@
+# OS / system
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.code-workspace
+
+# Logs / temp
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Node (only if you ever add tooling)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Local agent / scratch
+.claude/
+.scratch/
+plans/
